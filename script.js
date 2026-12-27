@@ -32,9 +32,8 @@ const firebaseConfig = {
 // REDIRECT DESTINATION
 // ======================================
 
-// Replace this with your actual OLD SOUL landing page URL.
-
-const REDIRECT_URL = "YOUR_LANDING_PAGE_URL";
+const REDIRECT_URL =
+  "https://sites.google.com/view/jushwatahil/home";
 
 
 // ======================================
@@ -52,7 +51,7 @@ googleProvider.setCustomParameters({
 
 
 // ======================================
-// PAGE ELEMENTS
+// ELEMENTS
 // ======================================
 
 const authForm = document.getElementById("authForm");
@@ -76,11 +75,10 @@ const message = document.getElementById("message");
 
 
 // ======================================
-// AUTHENTICATION MODE
+// AUTH MODE
 // ======================================
 
 let isSignup = true;
-
 
 function setMode(mode) {
 
@@ -90,7 +88,6 @@ function setMode(mode) {
   loginTab.classList.toggle("active", !isSignup);
 
   nameField.style.display = isSignup ? "block" : "none";
-
   nameInput.required = isSignup;
 
   formTitle.textContent = isSignup
@@ -112,7 +109,6 @@ function setMode(mode) {
   clearMessage();
 }
 
-
 signupTab.addEventListener("click", () => {
   setMode("signup");
 });
@@ -123,17 +119,15 @@ loginTab.addEventListener("click", () => {
 
 
 // ======================================
-// MESSAGE HANDLING
+// MESSAGE SYSTEM
 // ======================================
 
 function showMessage(text, type = "error") {
-
   message.textContent = text;
   message.className = `message ${type}`;
 }
 
 function clearMessage() {
-
   message.textContent = "";
   message.className = "message";
 }
@@ -148,13 +142,13 @@ function getErrorMessage(error) {
   switch (error.code) {
 
     case "auth/email-already-in-use":
-      return "This email already has an account. Please log in.";
+      return "Email already registered. Please log in.";
 
     case "auth/invalid-email":
       return "Please enter a valid email address.";
 
     case "auth/weak-password":
-      return "Your password must contain at least 6 characters.";
+      return "Password must contain at least 6 characters.";
 
     case "auth/user-not-found":
     case "auth/wrong-password":
@@ -165,37 +159,76 @@ function getErrorMessage(error) {
       return "Google sign-in was cancelled.";
 
     case "auth/popup-blocked":
-      return "Your browser blocked the Google sign-in popup.";
-
-    case "auth/account-exists-with-different-credential":
-      return "An account already exists with this email using another sign-in method.";
+      return "Google popup was blocked by your browser.";
 
     case "auth/unauthorized-domain":
-      return "This domain is not authorized in Firebase Authentication.";
+      return "Unauthorized domain. Add your website domain in Firebase settings.";
+
+    case "auth/account-exists-with-different-credential":
+      return "This email already uses another sign-in method.";
 
     case "auth/network-request-failed":
-      return "Network error. Please check your internet connection.";
+      return "Network error. Check your internet connection.";
 
     case "auth/too-many-requests":
       return "Too many attempts. Please try again later.";
 
     default:
-      return error.message || "Something went wrong. Please try again.";
+      return error.message || "Authentication failed. Please try again.";
   }
 }
 
 
 // ======================================
-// BUTTON LOADING
+// LOADING STATE
 // ======================================
 
-function setLoading(loading, button, normalText) {
+function setLoading(loading) {
 
-  button.disabled = loading;
+  submitBtn.disabled = loading;
+  googleBtn.disabled = loading;
 
-  button.textContent = loading
-    ? "PLEASE WAIT..."
-    : normalText;
+  if (loading) {
+    submitBtn.textContent = "PLEASE WAIT...";
+    googleBtn.textContent = "CONNECTING...";
+  } else {
+    submitBtn.textContent = isSignup
+      ? "CREATE ACCOUNT ↗"
+      : "LOG IN ↗";
+
+    googleBtn.innerHTML = `
+      <svg class="google-icon" viewBox="0 0 48 48">
+        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.77 7.18l7.73 6C44.41 37.93 46.98 31.71 46.98 24.55z"/>
+        <path fill="#FBBC05" d="M10.53 28.59A14.5 14.5 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78z"/>
+        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.8l-7.73-6c-2.15 1.45-4.92 2.3-8.17 2.3-6.26 0-11.57-4.22-13.46-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+      </svg>
+      CONTINUE WITH GOOGLE
+    `;
+  }
+}
+
+
+// ======================================
+// SUCCESSFUL AUTHENTICATION
+// ======================================
+
+function redirectAfterSuccess(text) {
+
+  showMessage(text, "success");
+
+  // Animated transition before redirect
+
+  document.body.style.transition = "opacity .6s ease";
+
+  setTimeout(() => {
+    document.body.style.opacity = "0";
+
+    setTimeout(() => {
+      window.location.replace(REDIRECT_URL);
+    }, 600);
+
+  }, 900);
 }
 
 
@@ -213,21 +246,17 @@ authForm.addEventListener("submit", async (event) => {
   const password = passwordInput.value;
   const name = nameInput.value.trim();
 
-  if (!email || !password) {
-    showMessage("Please complete all required fields.");
-    return;
-  }
-
   if (isSignup && !name) {
     showMessage("Please enter your name.");
     return;
   }
 
-  const normalText = isSignup
-    ? "CREATE ACCOUNT ↗"
-    : "LOG IN ↗";
+  if (!email || !password) {
+    showMessage("Please complete all required fields.");
+    return;
+  }
 
-  setLoading(true, submitBtn, normalText);
+  setLoading(true);
 
   try {
 
@@ -235,29 +264,28 @@ authForm.addEventListener("submit", async (event) => {
 
     if (isSignup) {
 
-      // CREATE NEW ACCOUNT
+      // CREATE ACCOUNT
 
-      const userCredential =
+      const credential =
         await createUserWithEmailAndPassword(
           auth,
           email,
           password
         );
 
-      // SAVE USER DISPLAY NAME
+      // SAVE DISPLAY NAME
 
-      await updateProfile(userCredential.user, {
+      await updateProfile(credential.user, {
         displayName: name
       });
 
-      showMessage(
-        "Account created successfully! Redirecting...",
-        "success"
+      redirectAfterSuccess(
+        "WELCOME TO OLD SOUL! YOUR ACCOUNT IS READY."
       );
 
     } else {
 
-      // LOGIN EXISTING ACCOUNT
+      // LOGIN ACCOUNT
 
       await signInWithEmailAndPassword(
         auth,
@@ -265,77 +293,60 @@ authForm.addEventListener("submit", async (event) => {
         password
       );
 
-      showMessage(
-        "Login successful! Redirecting...",
-        "success"
+      redirectAfterSuccess(
+        "LOGIN SUCCESSFUL! WELCOME BACK."
       );
+
     }
-
-    // REDIRECT AFTER SUCCESS
-
-    setTimeout(() => {
-      window.location.replace(REDIRECT_URL);
-    }, 1000);
 
   } catch (error) {
 
-    console.error("Authentication error:", error);
+    console.error("Firebase authentication error:", error);
 
     showMessage(getErrorMessage(error));
 
-    setLoading(false, submitBtn, normalText);
+    setLoading(false);
   }
 
 });
 
 
 // ======================================
-// GOOGLE SIGNUP / LOGIN
+// GOOGLE SIGNUP AND LOGIN
 // ======================================
 
 googleBtn.addEventListener("click", async () => {
 
   clearMessage();
 
-  googleBtn.disabled = true;
-  googleBtn.textContent = "CONNECTING TO GOOGLE...";
+  setLoading(true);
 
   try {
 
     await setPersistence(auth, browserLocalPersistence);
 
-    // GOOGLE POPUP AUTHENTICATION
+    // GOOGLE AUTHENTICATION
 
     const result = await signInWithPopup(
       auth,
       googleProvider
     );
 
-    const user = result.user;
+    console.log("Google user:", result.user);
 
-    console.log("Google authentication successful:", user.uid);
+    // SUCCESSFUL GOOGLE SIGNUP OR LOGIN
 
-    showMessage(
-      "Google sign-in successful! Welcome to OLD SOUL.",
-      "success"
+    redirectAfterSuccess(
+      "GOOGLE SIGN-IN SUCCESSFUL! WELCOME TO OLD SOUL."
     );
-
-    // REDIRECT AFTER SUCCESSFUL GOOGLE AUTHENTICATION
-
-    setTimeout(() => {
-      window.location.replace(REDIRECT_URL);
-    }, 1000);
 
   } catch (error) {
 
-    console.error("Google authentication error:", error);
+    console.error("Google sign-in error:", error);
 
     showMessage(getErrorMessage(error));
 
-    googleBtn.disabled = false;
-    googleBtn.innerHTML = `
-      CONTINUE WITH GOOGLE
-    `;
+    setLoading(false);
   }
 
 });
