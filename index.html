@@ -1,0 +1,515 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e9dfc9">
+
+<title>OLD SOUL — Become an Old Soul</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Mono:wght@400;500&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper: #e9dfc9;
+  --ink: #191914;
+  --red: #b52c20;
+  --yellow: #e5b83f;
+  --muted: #746e60;
+  --line: rgba(25,25,20,.25);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'DM Mono', monospace;
+  overflow-x: hidden;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  opacity: .12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+nav {
+  height: 76px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-family: Anton, sans-serif;
+  font-size: 32px;
+}
+
+.logo span {
+  color: var(--red);
+}
+
+.back-link {
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.back-link:hover {
+  color: var(--red);
+}
+
+main {
+  min-height: calc(100vh - 140px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 65px 8%;
+  gap: 70px;
+}
+
+.intro {
+  animation: slideLeft .8s ease both;
+}
+
+.eyebrow {
+  color: var(--red);
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-bottom: 25px;
+}
+
+.intro h1 {
+  font-family: Anton, sans-serif;
+  font-size: clamp(5rem, 10vw, 10rem);
+  line-height: .83;
+  letter-spacing: -3px;
+}
+
+.intro h1 span {
+  color: var(--red);
+}
+
+.intro p {
+  font-size: 11px;
+  line-height: 2;
+  color: var(--muted);
+  max-width: 360px;
+  margin-top: 30px;
+}
+
+.intro-bottom {
+  margin-top: 60px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.form-area {
+  display: flex;
+  justify-content: center;
+  animation: slideRight .8s ease both;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  background: #f5eddd;
+  border: 2px solid var(--ink);
+  padding: 38px;
+  box-shadow: 10px 10px 0 var(--ink);
+  position: relative;
+}
+
+.card-label {
+  display: inline-block;
+  background: var(--yellow);
+  border: 1px solid var(--ink);
+  padding: 8px 12px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  margin-bottom: 22px;
+  transform: rotate(-2deg);
+}
+
+.auth-card h2 {
+  font-family: Anton, sans-serif;
+  font-size: 48px;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.auth-card .subtitle {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.8;
+  margin-bottom: 27px;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--ink);
+  margin-bottom: 25px;
+}
+
+.tab {
+  padding: 13px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.tab.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.field {
+  margin-bottom: 17px;
+}
+
+.field label {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 1px;
+  margin-bottom: 9px;
+}
+
+.field input {
+  width: 100%;
+  height: 49px;
+  background: transparent;
+  border: 1px solid var(--line);
+  padding: 0 14px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--ink);
+  outline: none;
+  transition: .3s;
+}
+
+.field input:focus {
+  border-color: var(--red);
+  box-shadow: 3px 3px 0 rgba(181,44,32,.15);
+}
+
+.submit-btn {
+  width: 100%;
+  height: 52px;
+  margin-top: 7px;
+  background: var(--red);
+  color: white;
+  border: 1px solid var(--red);
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.submit-btn:hover {
+  background: transparent;
+  color: var(--red);
+}
+
+.submit-btn:disabled,
+.google-btn:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 23px 0;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.google-btn {
+  width: 100%;
+  height: 50px;
+  background: transparent;
+  border: 1px solid var(--ink);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.google-btn:hover {
+  background: var(--ink);
+  color: white;
+}
+
+.google-icon {
+  width: 17px;
+  height: 17px;
+}
+
+.message {
+  display: none;
+  padding: 12px;
+  margin-top: 17px;
+  font-size: 10px;
+  line-height: 1.7;
+  border: 1px solid;
+}
+
+.message.error {
+  display: block;
+  color: #a42118;
+  border-color: #a42118;
+  background: rgba(181,44,32,.06);
+}
+
+.message.success {
+  display: block;
+  color: #356b3b;
+  border-color: #356b3b;
+  background: rgba(53,107,59,.06);
+}
+
+.terms {
+  text-align: center;
+  margin-top: 23px;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.8;
+}
+
+footer {
+  min-height: 65px;
+  border-top: 1px solid var(--line);
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+@keyframes slideLeft {
+  from { opacity: 0; transform: translateX(-35px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(35px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@media(max-width: 850px) {
+  main {
+    grid-template-columns: 1fr;
+    gap: 50px;
+    padding: 55px 7%;
+  }
+
+  .intro h1 {
+    font-size: clamp(5rem, 17vw, 8rem);
+  }
+
+  .intro-bottom {
+    margin-top: 30px;
+  }
+}
+
+@media(max-width: 480px) {
+  nav {
+    height: 65px;
+  }
+
+  .logo {
+    font-size: 27px;
+  }
+
+  main {
+    padding: 45px 6%;
+    gap: 40px;
+  }
+
+  .auth-card {
+    padding: 25px 20px;
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  .auth-card h2 {
+    font-size: 40px;
+  }
+
+  footer {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#" class="logo">OLD SOUL<span>.</span></a>
+  <a href="YOUR_LANDING_PAGE_URL" class="back-link">← BACK TO HOME</a>
+</nav>
+
+<main>
+
+  <section class="intro">
+    <div class="eyebrow">EST. 1996 / AUTHENTIC VINTAGE CULTURE</div>
+
+    <h1>
+      BECOME<br>
+      AN OLD<br>
+      <span>SOUL.</span>
+    </h1>
+
+    <p>
+      NOT JUST ANOTHER ACCOUNT. BECOME PART OF
+      A CULTURE THAT NEVER GOES OUT OF STYLE.
+      OLD SCHOOL ATTITUDE. FOREVER RELEVANT.
+    </p>
+
+    <div class="intro-bottom">
+      VINTAGE NEVER DIES ✳ MADE TO LAST
+    </div>
+  </section>
+
+  <section class="form-area">
+    <div class="auth-card">
+
+      <div class="card-label">✳ THE OLD SOUL CLUB</div>
+
+      <h2 id="formTitle">JOIN THE CLUB.</h2>
+
+      <p class="subtitle" id="formSubtitle">
+        CREATE YOUR ACCOUNT AND BECOME PART OF THE MOVEMENT.
+      </p>
+
+      <div class="tabs">
+        <button class="tab active" id="signupTab" type="button">
+          SIGN UP
+        </button>
+        <button class="tab" id="loginTab" type="button">
+          LOG IN
+        </button>
+      </div>
+
+      <form id="authForm">
+
+        <div class="field" id="nameField">
+          <label for="name">YOUR NAME</label>
+          <input
+            type="text"
+            id="name"
+            placeholder="Enter your name"
+            autocomplete="name">
+        </div>
+
+        <div class="field">
+          <label for="email">EMAIL ADDRESS</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required>
+        </div>
+
+        <div class="field">
+          <label for="password">PASSWORD</label>
+          <input
+            type="password"
+            id="password"
+            placeholder="At least 6 characters"
+            minlength="6"
+            autocomplete="new-password"
+            required>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">
+          CREATE ACCOUNT ↗
+        </button>
+
+      </form>
+
+      <div class="divider">OR CONTINUE WITH</div>
+
+      <button type="button" class="google-btn" id="googleBtn">
+        <svg class="google-icon" viewBox="0 0 48 48">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.77 7.18l7.73 6C44.41 37.93 46.98 31.71 46.98 24.55z"/>
+          <path fill="#FBBC05" d="M10.53 28.59A14.5 14.5 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.8l-7.73-6c-2.15 1.45-4.92 2.3-8.17 2.3-6.26 0-11.57-4.22-13.46-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>
+        CONTINUE WITH GOOGLE
+      </button>
+
+      <div class="message" id="message" role="status" aria-live="polite"></div>
+
+      <p class="terms">
+        BY CONTINUING, YOU AGREE TO JOIN THE OLD SOUL COMMUNITY.
+        <br>VINTAGE NEVER DIES.
+      </p>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>OLD SOUL © 2026</span>
+  <span>VINTAGE NEVER DIES.</span>
+</footer>
+
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
